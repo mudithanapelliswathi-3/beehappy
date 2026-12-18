@@ -1,0 +1,8 @@
+{
+  "name": "beehappy-website",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Bee-Happy website with Razorpay checkout and enquiry submission",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.21.2", "razorpay": "^2.9.6" }
+}
