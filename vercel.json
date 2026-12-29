@@ -19,6 +19,15 @@
       "use": "@vercel/static"
     },
     {
+      "src": "Image/img6.png",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "Image/img7.png",
+      "use": "@vercel/static"
+    },
+    
+    {
       "src": "Images1/**",
       "use": "@vercel/static"
     },
