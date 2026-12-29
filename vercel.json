@@ -27,7 +27,7 @@
       "use": "@vercel/static"
     },
     {
-      "src": "bee-happyweb1.png/**",
+      "src": "Image4/**",
       "use": "@vercel/static"
     }
   ],
