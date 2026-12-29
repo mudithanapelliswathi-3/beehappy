@@ -722,8 +722,8 @@
       </div>
 
       <button class="btn" type="submit" id="enquiryButton">
-        Send Enquiry →
-      </button>
+  Send Enquiry →
+</button>
 
       <p class="form-help" id="enquiryStatus" role="status">
         Send us your enquiry and our team will get back to you.
@@ -766,120 +766,166 @@
 </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-  // IMPORTANT: Replace these with your real WhatsApp number and email before publishing.
+  // Bee-Happy business details
   const WHATSAPP_NUMBER = "918501011996";
   const BUSINESS_EMAIL = "beehappyorganichoney@gmail.com";
+
   const cart = [];
   const toast = document.getElementById('toast');
 
-  function notify(message){
-    toast.textContent=message;
+  function notify(message) {
+    if (!toast) return;
+    toast.textContent = message;
     toast.classList.add('show');
-    setTimeout(()=>toast.classList.remove('show'),2600);
+    setTimeout(() => toast.classList.remove('show'), 2600);
   }
 
-  document.getElementById('year').textContent=new Date().getFullYear();
+  // Footer year
+  const yearElement = document.getElementById('year');
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
 
-  document.getElementById('menuToggle').addEventListener('click',()=>{
-    document.getElementById('navLinks').classList.toggle('open');
-  });
+  // Mobile navigation
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
 
-  document.querySelectorAll('#navLinks a').forEach(a=>
-    a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'))
-  );
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
 
-  document.querySelectorAll('.add-cart').forEach(button=>
-    button.addEventListener('click',()=>{
-      const p=button.closest('.product');
-      cart.push({name:p.dataset.name,price:Number(p.dataset.price)});
-      document.getElementById('cartCount').textContent=cart.length;
-      notify(p.dataset.name+' added to your cart');
-    })
-  );
+    document.querySelectorAll('#navLinks a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+  }
 
-  document.getElementById('cartButton').addEventListener('click',()=>{
-    if(!cart.length){
-      notify('Your cart is empty. Explore our honey collection!');
-      return;
-    }
-    const lines=cart.map((x,i)=>`${i+1}. ${x.name} — ₹${x.price}`).join('\n');
-    const total=cart.reduce((s,x)=>s+x.price,0);
-    const message=`Hello Bee-Happy! I would like to order:\n${lines}\nTotal: ₹${total}\nPlease confirm availability and delivery.`;
-    if(WHATSAPP_NUMBER.includes('X')){
-      notify('Please add your WhatsApp number in index.html to enable ordering.');
-      return;
-    }
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,'_blank');
-  });
+  // Add products to cart
+  document.querySelectorAll('.add-cart').forEach(button => {
+    button.addEventListener('click', () => {
+      const product = button.closest('.product');
 
-  document.getElementById('contactForm').addEventListener('submit',e=>{
-    e.preventDefault();
-    const d=new FormData(e.target);
-    const subject=encodeURIComponent('Bee-Happy website enquiry');
-    const body=encodeURIComponent(`Name: ${d.get('name')}\nContact: ${d.get('email')}\n\nMessage:\n${d.get('message')}`);
-    if(BUSINESS_EMAIL.endsWith('.example')){
-      notify('Please replace the demo email address in index.html first.');
-      return;
-    }
-    window.location.href=`mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
-  });
- 
-document.addEventListener('DOMContentLoaded', function () {
-  const form = document.getElementById('contactForm');
+      if (!product) return;
 
-  if (!form) return;
-
-  const button = document.getElementById('enquiryButton');
-  const status = document.getElementById('enquiryStatus');
-
-  form.addEventListener('submit', async function (event) {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    button.disabled = true;
-    button.textContent = 'Sending...';
-    status.textContent = 'Please wait, sending your enquiry...';
-
-    const formData = new FormData(form);
-
-    const enquiry = {
-      name: formData.get('name').trim(),
-      email: formData.get('email').trim(),
-      message: formData.get('message').trim()
-    };
-
-    try {
-      const response = await fetch('/api/enquiries', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(enquiry)
+      cart.push({
+        name: product.dataset.name,
+        price: Number(product.dataset.price)
       });
 
-      const result = await response.json();
+      const cartCount = document.getElementById('cartCount');
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Unable to send enquiry.');
+      if (cartCount) {
+        cartCount.textContent = cart.length;
       }
 
-      status.textContent =
-        'Thank you! Your enquiry has been received.';
-
-      form.reset();
-
-    } catch (error) {
-      status.textContent =
-        error.message || 'Something went wrong. Please try again.';
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Send Enquiry →';
-    }
+      notify(product.dataset.name + ' added to your cart');
+    });
   });
-});
 
+  // WhatsApp ordering
+  const cartButton = document.getElementById('cartButton');
+
+  if (cartButton) {
+    cartButton.addEventListener('click', () => {
+      if (!cart.length) {
+        notify('Your cart is empty. Explore our honey collection!');
+        return;
+      }
+
+      const lines = cart.map((item, index) =>
+        `${index + 1}. ${item.name} — ₹${item.price}`
+      ).join('\n');
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+      const message =
+        `Hello Bee-Happy! I would like to order:\n${lines}\nTotal: ₹${total}\nPlease confirm availability and delivery.`;
+
+      window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+        '_blank'
+      );
+    });
+  }
+
+  // Contact form: save enquiries to MongoDB
+  const contactForm = document.getElementById('contactForm');
+
+  if (contactForm) {
+    const enquiryButton = document.getElementById('enquiryButton');
+    const enquiryStatus = document.getElementById('enquiryStatus');
+
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!contactForm.reportValidity()) return;
+
+      if (enquiryButton) {
+        enquiryButton.disabled = true;
+        enquiryButton.textContent = 'Sending...';
+      }
+
+      if (enquiryStatus) {
+        enquiryStatus.textContent =
+          'Please wait, sending your enquiry...';
+      }
+
+      const formData = new FormData(contactForm);
+
+      const enquiry = {
+        name: String(formData.get('name') || '').trim(),
+        email: String(formData.get('email') || '').trim(),
+        message: String(formData.get('message') || '').trim()
+      };
+
+      try {
+        const response = await fetch('/api/enquiries', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(enquiry)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(
+            result.error || 'Unable to send your enquiry.'
+          );
+        }
+
+        if (enquiryStatus) {
+          enquiryStatus.textContent =
+            'Thank you! Your enquiry has been received. Our Bee-Happy team will get back to you.';
+        }
+
+        notify('Your enquiry was sent successfully!');
+
+        contactForm.reset();
+
+      } catch (error) {
+        console.error('Enquiry submission error:', error);
+
+        if (enquiryStatus) {
+          enquiryStatus.textContent =
+            error.message || 'Unable to send your enquiry. Please try again.';
+        }
+
+        notify('Enquiry could not be sent. Please try again.');
+
+      } finally {
+        if (enquiryButton) {
+          enquiryButton.disabled = false;
+          enquiryButton.textContent = 'Send Enquiry →';
+        }
+      }
+    });
+  }
 </script>
 </body>
 </html>
