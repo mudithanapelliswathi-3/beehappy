@@ -18,14 +18,7 @@
       "src": "Image/bee-happyweb1.png",
       "use": "@vercel/static"
     },
-    {
-      "src": "Image/img6.png",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "Image/img5.png",
-      "use": "@vercel/static"
-    },
+    
     {
       "src": "Image/ beehappy-brand-bee.png",
       "use": "@vercel/static"
