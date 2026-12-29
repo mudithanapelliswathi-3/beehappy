@@ -5,11 +5,31 @@
     {
       "src": "server.js",
       "use": "@vercel/node"
+    },
+    {
+      "src": "*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "assets/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "Images1/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "Image2/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "image3/**",
+      "use": "@vercel/static"
     }
   ],
   "routes": [
     {
-      "src": "/(.*)",
+      "src": "/api/(.*)",
       "dest": "server.js"
     }
   ]
