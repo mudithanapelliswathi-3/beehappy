@@ -14,20 +14,22 @@
       "src": "assets/**",
       "use": "@vercel/static"
     },
-    
     {
-      "src": "Image1/**",
+      "src": "assets/bee-happyweb1.png",
       "use": "@vercel/static"
     },
     {
-      "src": "Images2/**",
+      "src": "Images1/**",
       "use": "@vercel/static"
     },
     {
-      "src": "Image3/**",
+      "src": "Image2/**",
       "use": "@vercel/static"
     },
-    
+    {
+      "src": "image3/**",
+      "use": "@vercel/static"
+    }
   ],
   "routes": [
     {
