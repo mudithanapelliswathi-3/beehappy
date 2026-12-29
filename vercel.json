@@ -30,6 +30,10 @@
       "src": "image3/**",
       "use": "@vercel/static"
     }
+{
+      "src": "image4/**",
+      "use": "@vercel/static"
+    }
   ],
   "routes": [
     {
