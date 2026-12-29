@@ -15,19 +15,19 @@
       "use": "@vercel/static"
     },
     {
-      "src": "bee-happyweb1.png",
+      "src": "Image1/**",
       "use": "@vercel/static"
     },
     {
-      "src": "Images1/**",
+      "src": "Images2/**",
       "use": "@vercel/static"
     },
     {
-      "src": "Image2/**",
+      "src": "Image3/**",
       "use": "@vercel/static"
     },
     {
-      "src": "image3/**",
+      "src": "image4/**",
       "use": "@vercel/static"
     }
   ],
