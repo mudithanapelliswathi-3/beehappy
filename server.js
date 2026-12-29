@@ -4,6 +4,7 @@ import Razorpay from 'razorpay';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { MongoClient } from 'mongodb';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -13,6 +14,24 @@ const app = express();
 app.use(express.json({ limit: '30kb' }));
 app.use(express.static(process.cwd()));
 
+// MongoDB connection
+let mongoClientPromise;
+
+async function getDatabase() {
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI is not configured');
+  }
+
+  if (!mongoClientPromise) {
+    const client = new MongoClient(process.env.MONGODB_URI);
+    mongoClientPromise = client.connect();
+  }
+
+  const client = await mongoClientPromise;
+  return client.db(process.env.MONGODB_DB || 'BeeHappy');
+}
+
+// Razorpay configuration
 const KEY_ID = process.env.RAZORPAY_KEY_ID;
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET;
 
@@ -33,6 +52,62 @@ const ALLOWED_PRODUCTS = new Map([
   ['BeeHive Honey box', 1899900],
   ['BeeHive single Honey box', 299900]
 ]);
+
+// Save customer enquiries in MongoDB
+app.post('/api/enquiries', async (req, res) => {
+  try {
+    const name = String(req.body.name || '').trim();
+    const email = String(req.body.email || '').trim();
+    const phone = String(req.body.phone || '').trim();
+    const message = String(req.body.message || '').trim();
+
+    if (!name || !email || !message) {
+      return res.status(400).json({
+        error: 'Name, email and message are required.'
+      });
+    }
+
+    if (
+      name.length > 100 ||
+      email.length > 150 ||
+      phone.length > 30 ||
+      message.length > 2000
+    ) {
+      return res.status(400).json({
+        error: 'Please check the length of your details.'
+      });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({
+        error: 'Please enter a valid email address.'
+      });
+    }
+
+    const database = await getDatabase();
+
+    await database.collection('enquiries').insertOne({
+      name,
+      email,
+      phone,
+      message,
+      status: 'new',
+      createdAt: new Date()
+    });
+
+    return res.status(201).json({
+      success: true,
+      message: 'Thank you! Your enquiry has been received.'
+    });
+
+  } catch (error) {
+    console.error('Enquiry error:', error.message);
+
+    return res.status(500).json({
+      error: 'Unable to save your enquiry. Please try again.'
+    });
+  }
+});
 
 // Create Razorpay order
 app.post('/api/create-order', async (req, res) => {
