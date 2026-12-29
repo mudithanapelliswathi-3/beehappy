@@ -27,10 +27,7 @@
       "src": "Image3/**",
       "use": "@vercel/static"
     },
-    {
-      "src": "Image4/**",
-      "use": "@vercel/static"
-    },
+    
   ],
   "routes": [
     {
