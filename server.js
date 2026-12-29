@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-
+app.use(express.static(__dirname));
 const app = express();
 
 app.use(express.json({ limit: '30kb' }));
