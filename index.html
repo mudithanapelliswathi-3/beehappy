@@ -657,24 +657,80 @@
 </section>
 
 <section class="section" id="contact">
-<div class="container contact-grid">
-<div class="contact-copy">
-<div class="eyebrow">We would love to hear from you</div>
-<h2>Let's make life a little sweeter.</h2>
-<div class="rule" style="margin:20px 0"></div>
-<p>Questions about our honey, bulk orders or gifting? Send us a message and the Bee-Happy team will get back to you.</p>
-<div class="contact-line"><strong>WhatsApp / Phone</strong><span>+91 7013358257</span></div>
-<div class="contact-line"><strong>Email</strong><span>beehappyorganichoney@gmail.com</span></div>
-<div class="contact-line"><strong>Based in</strong><span>Hyderabad, Telangana, India</span></div>
-</div>
-<form class="contact-form" id="contactForm">
-  <div class="field"><label for="name">Your name</label><input id="name" name="name" required placeholder="Enter your name"></div>
-  <div class="field"><label for="email">Email or phone</label><input id="email" name="email" required placeholder="How can we reach you?"></div>
-  <div class="field"><label for="message">Your message</label><textarea id="message" name="message" required placeholder="Tell us what you are looking for..."></textarea></div>
-  <button class="btn" type="submit">Send Enquiry →</button>
-  <p class="form-help">This form opens your email app. For automatic enquiry storage, connect a backend before launch.</p>
-</form>
-</div>
+  <div class="container contact-grid">
+
+    <div class="contact-copy">
+      <div class="eyebrow">We would love to hear from you</div>
+
+      <h2>Let's make life a little sweeter.</h2>
+
+      <div class="rule" style="margin:20px 0"></div>
+
+      <p>
+        Questions about our honey, bulk orders or gifting?
+        Send us a message and the Bee-Happy team will get back to you.
+      </p>
+
+      <div class="contact-line">
+        <strong>WhatsApp / Phone</strong>
+        <span>+91 7013358257</span>
+      </div>
+
+      <div class="contact-line">
+        <strong>Email</strong>
+        <span>beehappyorganichoney@gmail.com</span>
+      </div>
+
+      <div class="contact-line">
+        <strong>Based in</strong>
+        <span>Hyderabad, Telangana, India</span>
+      </div>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+      <div class="field">
+        <label for="name">Your name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          maxlength="100"
+          placeholder="Enter your name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          maxlength="150"
+          placeholder="Enter your email address">
+      </div>
+
+      <div class="field">
+        <label for="message">Your message</label>
+        <textarea
+          id="message"
+          name="message"
+          required
+          maxlength="2000"
+          placeholder="Tell us what you are looking for..."></textarea>
+      </div>
+
+      <button class="btn" type="submit" id="enquiryButton">
+        Send Enquiry →
+      </button>
+
+      <p class="form-help" id="enquiryStatus" role="status">
+        Send us your enquiry and our team will get back to you.
+      </p>
+
+    </form>
+  </div>
 </section>
 </main>
 
@@ -768,6 +824,62 @@
     }
     window.location.href=`mailto:${BUSINESS_EMAIL}?subject=${subject}&body=${body}`;
   });
+ 
+document.addEventListener('DOMContentLoaded', function () {
+  const form = document.getElementById('contactForm');
+
+  if (!form) return;
+
+  const button = document.getElementById('enquiryButton');
+  const status = document.getElementById('enquiryStatus');
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    button.disabled = true;
+    button.textContent = 'Sending...';
+    status.textContent = 'Please wait, sending your enquiry...';
+
+    const formData = new FormData(form);
+
+    const enquiry = {
+      name: formData.get('name').trim(),
+      email: formData.get('email').trim(),
+      message: formData.get('message').trim()
+    };
+
+    try {
+      const response = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(enquiry)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Unable to send enquiry.');
+      }
+
+      status.textContent =
+        'Thank you! Your enquiry has been received.';
+
+      form.reset();
+
+    } catch (error) {
+      status.textContent =
+        error.message || 'Something went wrong. Please try again.';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Send Enquiry →';
+    }
+  });
+});
+
 </script>
 </body>
 </html>
