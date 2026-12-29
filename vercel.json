@@ -27,7 +27,7 @@
       "use": "@vercel/static"
     },
     {
-      "src": "image4/**",
+      "src": "assets/image4/**",
       "use": "@vercel/static"
     }
   ],
