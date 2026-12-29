@@ -15,6 +15,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "assets/bee-happyweb1.png",
+      "use": "@vercel/static"
+    },
+    {
       "src": "Images1/**",
       "use": "@vercel/static"
     },
