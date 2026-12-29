@@ -14,10 +14,7 @@
       "src": "assets/**",
       "use": "@vercel/static"
     },
-    {
-      "src": "assets/bee-happyweb1.png",
-      "use": "@vercel/static"
-    },
+    
     {
       "src": "Image1/**",
       "use": "@vercel/static"
@@ -30,7 +27,10 @@
       "src": "Image3/**",
       "use": "@vercel/static"
     },
-    
+    {
+      "src": "Image4/**",
+      "use": "@vercel/static"
+    },
   ],
   "routes": [
     {
