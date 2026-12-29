@@ -12,6 +12,7 @@ const app = express();
 // Serve website files and images
 app.use(express.json({ limit: '30kb' }));
 app.use(express.static(process.cwd()));
+
 const KEY_ID = process.env.RAZORPAY_KEY_ID;
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET;
 
