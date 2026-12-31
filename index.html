@@ -1503,6 +1503,7 @@
   <button class="viewer-next" type="button" aria-label="Next image">&#10095;</button>
 </div>
  
+
 <script>
 /* BEE-HAPPY PRODUCT GALLERY */
 const productViewer = document.getElementById('productImageViewer');
@@ -1525,9 +1526,12 @@ function updateViewerImage() {
 
 document.querySelectorAll('.product-gallery').forEach(gallery => {
   const track = gallery.querySelector('.gallery-track');
-  const images = Array.from(track.querySelectorAll('img'));
+  if (!track) return;
 
+  const images = Array.from(track.querySelectorAll('img'));
   if (!images.length) return;
+
+  const isTypeCard = gallery.closest('.type-card') !== null;
 
   const imageSources = images.map(img => ({
     src: img.getAttribute('src'),
@@ -1537,7 +1541,6 @@ document.querySelectorAll('.product-gallery').forEach(gallery => {
   const mainImage = images[0];
   let currentIndex = 0;
 
-  // Show only the main image
   images.forEach((img, index) => {
     img.style.display = index === 0 ? 'block' : 'none';
   });
@@ -1548,15 +1551,24 @@ document.querySelectorAll('.product-gallery').forEach(gallery => {
     mainImage.alt = imageSources[currentIndex].alt;
   }
 
-  gallery.querySelector('.gallery-prev').addEventListener('click', event => {
-    event.preventDefault();
-    showGalleryImage(currentIndex - 1);
-  });
+  if (!isTypeCard) {
+    const prev = gallery.querySelector('.gallery-prev');
+    const next = gallery.querySelector('.gallery-next');
 
-  gallery.querySelector('.gallery-next').addEventListener('click', event => {
-    event.preventDefault();
-    showGalleryImage(currentIndex + 1);
-  });
+    if (prev) {
+      prev.addEventListener('click', event => {
+        event.preventDefault();
+        showGalleryImage(currentIndex - 1);
+      });
+    }
+
+    if (next) {
+      next.addEventListener('click', event => {
+        event.preventDefault();
+        showGalleryImage(currentIndex + 1);
+      });
+    }
+  }
 
   mainImage.addEventListener('click', () => {
     openProductViewer(imageSources, currentIndex);
@@ -1569,11 +1581,13 @@ document.querySelector('.viewer-close').addEventListener('click', () => {
 });
 
 document.querySelector('.viewer-prev').addEventListener('click', () => {
+  if (!viewerSources.length) return;
   viewerIndex = (viewerIndex - 1 + viewerSources.length) % viewerSources.length;
   updateViewerImage();
 });
 
 document.querySelector('.viewer-next').addEventListener('click', () => {
+  if (!viewerSources.length) return;
   viewerIndex = (viewerIndex + 1) % viewerSources.length;
   updateViewerImage();
 });
@@ -1602,6 +1616,7 @@ document.addEventListener('keydown', event => {
   }
 });
 </script>
+
 
 </body>
 </html>
