@@ -1144,5 +1144,69 @@
     });
   }
 </script>
+  
+<style>
+  /* Bee-Happy: one extra flying bee */
+  .beehappy-global-flight {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .beehappy-global-flight .moving-trail {
+    fill: none;
+    stroke: #F7BD00;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 2 13;
+    animation: happy-dots 1.8s linear infinite;
+  }
+
+  @keyframes happy-dots {
+    to { stroke-dashoffset: -60; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .beehappy-global-flight .moving-trail {
+      animation: none;
+    }
+  }
+</style>
+
+<svg class="beehappy-global-flight"
+     viewBox="0 0 1200 800"
+     preserveAspectRatio="none"
+     aria-hidden="true">
+
+  <path id="beehappy-flight-route"
+        class="moving-trail"
+        d="M -80,160
+           C 180,30 260,300 430,180
+           S 700,60 820,260
+           S 1050,430 1280,180" />
+
+  <g>
+    <ellipse cx="0" cy="0" rx="13" ry="9"
+             fill="#F7BD00" stroke="#5A3733" stroke-width="2"/>
+    <path d="M -5,-7 L -5,7 M 3,-8 L 3,8"
+          stroke="#5A3733" stroke-width="3"/>
+    <ellipse cx="-5" cy="-12" rx="6" ry="4"
+             fill="#fffaf6" stroke="#5A3733"/>
+    <ellipse cx="5" cy="-12" rx="6" ry="4"
+             fill="#fffaf6" stroke="#5A3733"/>
+    <circle cx="13" cy="-2" r="2" fill="#5A3733"/>
+
+    <animateMotion dur="22s"
+                   repeatCount="indefinite"
+                   rotate="auto">
+      <mpath href="#beehappy-flight-route"/>
+    </animateMotion>
+  </g>
+</svg>
+
 </body>
 </html>
