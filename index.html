@@ -767,6 +767,41 @@
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- Bee-Happy Checkout Window -->
+<div id="beeCheckout" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.65); align-items:center; justify-content:center; padding:20px;">
+  <div style="background:#fff; padding:25px; border-radius:16px; width:100%; max-width:450px; max-height:90vh; overflow:auto;">
+
+    <h2 style="color:#b77900;">Bee-Happy Checkout 🐝</h2>
+
+    <div id="beeOrderSummary"></div>
+
+    <label>Full Name</label>
+    <input id="beeBuyerName" type="text" required placeholder="Enter your name" style="width:100%;padding:12px;margin:8px 0 15px;">
+
+    <label>Mobile Number</label>
+    <input id="beeBuyerPhone" type="tel" required placeholder="Enter mobile number" style="width:100%;padding:12px;margin:8px 0 15px;">
+
+    <label>Delivery Address</label>
+    <textarea id="beeBuyerAddress" required placeholder="Enter complete delivery address" style="width:100%;padding:12px;margin:8px 0 15px;"></textarea>
+
+    <h3>Choose Payment Method</h3>
+
+    <button id="beeOnlinePayment" class="btn" type="button" style="width:100%;margin-bottom:10px;">
+      Online Payment / Card
+    </button>
+
+    <button id="beeWhatsAppOrder" class="btn btn-outline" type="button" style="width:100%;">
+      WhatsApp Order
+    </button>
+
+    <button id="beeCloseCheckout" type="button" style="margin-top:15px;">
+      Close
+    </button>
+
+    <p id="beeCheckoutStatus" aria-live="polite"></p>
+
+  </div>
+</div>
 <script>
   // Bee-Happy business details
   const WHATSAPP_NUMBER = "918501011996";
