@@ -54,6 +54,7 @@ const razorpay = KEY_ID && KEY_SECRET
     })
   : null;
 
+// Bee-Happy products and prices in paise
 const ALLOWED_PRODUCTS = new Map([
   ['Black Wild Honey 250g', 49900],
   ['Blossom Sunflower Honey 250g', 39900],
@@ -171,13 +172,21 @@ app.post('/api/create-order', async (req, res) => {
     let total = 0;
 
     for (const item of items) {
-      if (!item.name || !ALLOWED_PRODUCTS.has(item.name)) {
+      const quantity = Number(item.quantity ?? item.qty ?? 1);
+
+      if (
+        !item.name ||
+        !ALLOWED_PRODUCTS.has(item.name) ||
+        !Number.isInteger(quantity) ||
+        quantity < 1 ||
+        quantity > 30
+      ) {
         return res.status(400).json({
-          error: 'An item is unavailable.'
+          error: 'An item or quantity is invalid.'
         });
       }
 
-      total += ALLOWED_PRODUCTS.get(item.name);
+      total += ALLOWED_PRODUCTS.get(item.name) * quantity;
     }
 
     if (!Number.isSafeInteger(total) || total < 100) {
