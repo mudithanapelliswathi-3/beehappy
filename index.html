@@ -464,6 +464,59 @@
     transform: translate(0, 0) rotate(-8deg);
   }
 }
+
+    /* BEE-HAPPY PRODUCT IMAGE GALLERY */
+.product-gallery {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track img {
+  flex: 0 0 calc(33.333% - 6px);
+  width: calc(33.333% - 6px);
+  height: 145px;
+  object-fit: contain;
+  background: #F9F4F0;
+  border-radius: 10px;
+  cursor: zoom-in;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  background: #F7BD00;
+  color: #222;
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.gallery-prev {
+  left: 5px;
+}
+
+.gallery-next {
+  right: 5px;
+}
 </style>
 
 </head>
