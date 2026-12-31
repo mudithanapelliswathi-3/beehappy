@@ -55,11 +55,11 @@ const razorpay = KEY_ID && KEY_SECRET
   : null;
 
 const ALLOWED_PRODUCTS = new Map([
-  ['Black Wild Honey 250g', 79900],
-  ['Blossom Sunflower Honey 250g', 79900],
-  ['Royal jelly 250g', 119900],
-  ['Turmeric Honey 250g', 79900],
-  ['Lemon Honey', 79900],
+  ['Black Wild Honey 250g', 49900],
+  ['Blossom Sunflower Honey 250g', 39900],
+  ['Royal jelly 250g', 79900],
+  ['Turmeric Honey 250g', 39900],
+  ['Lemon Honey', 39900],
   ['Bee-Pollen', 79900],
   ['BeeHive Honey box', 1899900],
   ['BeeHive single Honey box', 299900]
