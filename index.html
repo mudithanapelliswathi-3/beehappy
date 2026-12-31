@@ -425,6 +425,47 @@
       .stat strong{font-size:2.2rem}
     }
   </style>
+  /* BEE-HAPPY SINGLE FLYING BEE */
+.bee-flight {
+  position: fixed;
+  z-index: 9999;
+  width: 90px;
+  height: 70px;
+  pointer-events: none;
+  overflow: visible;
+  animation: beeHappyFly 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Smooth natural flight */
+@keyframes beeHappyFly {
+  0% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  15% {
+    transform: translate(18vw, -35px) rotate(5deg);
+  }
+  30% {
+    transform: translate(38vw, 15px) rotate(-5deg);
+  }
+  45% {
+    transform: translate(58vw, -45px) rotate(8deg);
+  }
+  60% {
+    transform: translate(75vw, 10px) rotate(-5deg);
+  }
+  75% {
+    transform: translate(55vw, 45px) rotate(5deg);
+  }
+  90% {
+    transform: translate(25vw, -20px) rotate(-5deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+}
+
+
 </head>
 <body>
 <header class="site-header">
@@ -1146,67 +1187,29 @@
 </script>
   
 <style>
-  /* Bee-Happy: one extra flying bee */
-  .beehappy-global-flight {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 20;
-    pointer-events: none;
-    overflow: hidden;
-  }
+/* BEE-HAPPY SINGLE FLYING BEE */
+.bee-flight {
+  position: fixed;
+  z-index: 9999;
+  width: 90px;
+  height: 70px;
+  pointer-events: none;
+  overflow: visible;
+  animation: beeHappyFly 12s ease-in-out infinite;
+  will-change: transform;
+}
 
-  .beehappy-global-flight .moving-trail {
-    fill: none;
-    stroke: #F7BD00;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-dasharray: 2 13;
-    animation: happy-dots 1.8s linear infinite;
-  }
-
-  @keyframes happy-dots {
-    to { stroke-dashoffset: -60; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .beehappy-global-flight .moving-trail {
-      animation: none;
-    }
-  }
+@keyframes beeHappyFly {
+  0% { transform: translate(0, 0) rotate(-8deg); }
+  15% { transform: translate(18vw, -35px) rotate(5deg); }
+  30% { transform: translate(38vw, 15px) rotate(-5deg); }
+  45% { transform: translate(58vw, -45px) rotate(8deg); }
+  60% { transform: translate(75vw, 10px) rotate(-5deg); }
+  75% { transform: translate(55vw, 45px) rotate(5deg); }
+  90% { transform: translate(25vw, -20px) rotate(-5deg); }
+  100% { transform: translate(0, 0) rotate(-8deg); }
+}
 </style>
-
-<svg class="beehappy-global-flight"
-     viewBox="0 0 1200 800"
-     preserveAspectRatio="none"
-     aria-hidden="true">
-
-  <path id="beehappy-flight-route"
-        class="moving-trail"
-        d="M -80,160
-           C 180,30 260,300 430,180
-           S 700,60 820,260
-           S 1050,430 1280,180" />
-
-  <g>
-    <ellipse cx="0" cy="0" rx="13" ry="9"
-             fill="#F7BD00" stroke="#5A3733" stroke-width="2"/>
-    <path d="M -5,-7 L -5,7 M 3,-8 L 3,8"
-          stroke="#5A3733" stroke-width="3"/>
-    <ellipse cx="-5" cy="-12" rx="6" ry="4"
-             fill="#fffaf6" stroke="#5A3733"/>
-    <ellipse cx="5" cy="-12" rx="6" ry="4"
-             fill="#fffaf6" stroke="#5A3733"/>
-    <circle cx="13" cy="-2" r="2" fill="#5A3733"/>
-
-    <animateMotion dur="22s"
-                   repeatCount="indefinite"
-                   rotate="auto">
-      <mpath href="#beehappy-flight-route"/>
-    </animateMotion>
-  </g>
-</svg>
 
 </body>
 </html>
