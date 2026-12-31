@@ -1,6 +1,7 @@
 
 import express from 'express';
 import Razorpay from 'razorpay';
+import nodemailer from 'nodemailer';
 import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 
-// Serve website files and images
 app.use(express.json({ limit: '30kb' }));
 app.use(express.static(process.cwd()));
 
@@ -30,6 +30,18 @@ async function getDatabase() {
   const client = await mongoClientPromise;
   return client.db(process.env.MONGODB_DB || 'BeeHappy');
 }
+
+// Gmail configuration
+const mailer =
+  process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD
+    ? nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+          user: process.env.GMAIL_USER,
+          pass: process.env.GMAIL_APP_PASSWORD.replace(/\s/g, '')
+        }
+      })
+    : null;
 
 // Razorpay configuration
 const KEY_ID = process.env.RAZORPAY_KEY_ID;
@@ -53,7 +65,7 @@ const ALLOWED_PRODUCTS = new Map([
   ['BeeHive single Honey box', 299900]
 ]);
 
-// Save customer enquiries in MongoDB
+// Save enquiries and send Gmail notification
 app.post('/api/enquiries', async (req, res) => {
   try {
     const name = String(req.body.name || '').trim();
@@ -95,9 +107,39 @@ app.post('/api/enquiries', async (req, res) => {
       createdAt: new Date()
     });
 
+    let emailSent = false;
+
+    if (mailer) {
+      try {
+        await mailer.sendMail({
+          from: `"Bee-Happy Website" <${process.env.GMAIL_USER}>`,
+          to: process.env.GMAIL_USER,
+          replyTo: email,
+          subject: `New Bee-Happy enquiry from ${name}`,
+          text: `You have received a new enquiry from your Bee-Happy website.
+
+Name: ${name}
+Email: ${email}
+Phone: ${phone || 'Not provided'}
+
+Message:
+${message}
+
+Received: ${new Date().toISOString()}`
+        });
+
+        emailSent = true;
+      } catch (mailError) {
+        console.error('Enquiry email error:', mailError.message);
+      }
+    }
+
     return res.status(201).json({
       success: true,
-      message: 'Thank you! Your enquiry has been received.'
+      emailSent,
+      message: emailSent
+        ? 'Your enquiry has been received and emailed to Bee-Happy.'
+        : 'Your enquiry has been saved, but email notification could not be sent yet.'
     });
 
   } catch (error) {
