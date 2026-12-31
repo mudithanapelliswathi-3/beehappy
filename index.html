@@ -1333,5 +1333,113 @@
   <img id="viewerImage" src="" alt="Product preview">
   <button class="viewer-next" type="button" aria-label="Next image">&#10095;</button>
 </div>
+  <script>
+/* BEE-HAPPY PRODUCT GALLERY */
+document.querySelectorAll('.product-gallery').forEach(gallery => {
+  const track = gallery.querySelector('.gallery-track');
+  const images = Array.from(track.querySelectorAll('img'));
+
+  if (images.length < 2) return;
+
+  const imageSources = images.map(img => ({
+    src: img.getAttribute('src'),
+    alt: img.alt
+  }));
+
+  let currentIndex = 0;
+
+  const mainImage = images[0];
+  const thumbOne = images[1];
+  const thumbTwo = images[2];
+
+  function showGalleryImage(index) {
+    currentIndex = (index + imageSources.length) % imageSources.length;
+
+    mainImage.src = imageSources[currentIndex].src;
+    mainImage.alt = imageSources[currentIndex].alt;
+
+    thumbOne.src = imageSources[(currentIndex + 1) % imageSources.length].src;
+    thumbOne.alt = imageSources[(currentIndex + 1) % imageSources.length].alt;
+
+    thumbTwo.src = imageSources[(currentIndex + 2) % imageSources.length].src;
+    thumbTwo.alt = imageSources[(currentIndex + 2) % imageSources.length].alt;
+  }
+
+  gallery.querySelector('.gallery-prev').addEventListener('click', () => {
+    showGalleryImage(currentIndex - 1);
+  });
+
+  gallery.querySelector('.gallery-next').addEventListener('click', () => {
+    showGalleryImage(currentIndex + 1);
+  });
+
+  [mainImage, thumbOne, thumbTwo].forEach((img, position) => {
+    img.addEventListener('click', () => {
+      const index = position === 0
+        ? currentIndex
+        : (currentIndex + position) % imageSources.length;
+
+      openProductViewer(imageSources, index);
+    });
+  });
+});
+
+/* LARGE IMAGE VIEWER */
+const productViewer = document.getElementById('productImageViewer');
+const viewerImage = document.getElementById('viewerImage');
+
+let viewerSources = [];
+let viewerIndex = 0;
+
+function openProductViewer(sources, index) {
+  viewerSources = sources;
+  viewerIndex = index;
+  updateViewerImage();
+  productViewer.classList.add('active');
+}
+
+function updateViewerImage() {
+  viewerImage.src = viewerSources[viewerIndex].src;
+  viewerImage.alt = viewerSources[viewerIndex].alt;
+}
+
+document.querySelector('.viewer-close').addEventListener('click', () => {
+  productViewer.classList.remove('active');
+});
+
+document.querySelector('.viewer-prev').addEventListener('click', () => {
+  viewerIndex = (viewerIndex - 1 + viewerSources.length) % viewerSources.length;
+  updateViewerImage();
+});
+
+document.querySelector('.viewer-next').addEventListener('click', () => {
+  viewerIndex = (viewerIndex + 1) % viewerSources.length;
+  updateViewerImage();
+});
+
+productViewer.addEventListener('click', event => {
+  if (event.target === productViewer) {
+    productViewer.classList.remove('active');
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (!productViewer.classList.contains('active')) return;
+
+  if (event.key === 'Escape') {
+    productViewer.classList.remove('active');
+  }
+
+  if (event.key === 'ArrowRight') {
+    viewerIndex = (viewerIndex + 1) % viewerSources.length;
+    updateViewerImage();
+  }
+
+  if (event.key === 'ArrowLeft') {
+    viewerIndex = (viewerIndex - 1 + viewerSources.length) % viewerSources.length;
+    updateViewerImage();
+  }
+});
+</script>
 </body>
 </html>
