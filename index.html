@@ -513,6 +513,27 @@
 
 .gallery-prev { left: 8px; }
 .gallery-next { right: 8px; }
+
+   /* SHOW ONLY ONE PRODUCT IMAGE */
+.gallery-track {
+  display: block;
+  overflow: hidden;
+}
+
+.gallery-track img {
+  display: none;
+}
+
+.gallery-track img:first-child {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+}
+
+.gallery-arrow {
+  top: 50%;
+} 
 </style>
 
 </head>
